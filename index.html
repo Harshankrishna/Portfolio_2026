@@ -18,6 +18,8 @@
     <!-- Phosphor Icons (for social links) -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
+    <script type="module" src="https://unpkg.com/@splinetool/viewer@1.12.97/build/spline-viewer.js"></script>
+   
     
     
     <style>
@@ -166,7 +168,7 @@
       --tx: -410px;
       --ty: -160px;
       --r: -12deg;
-      animation-delay: 0.05s;
+      animation-delay: 2.2s;
     }
     .card2 {
       width: 170px;
@@ -174,7 +176,7 @@
       --tx: 410px;
       --ty: -170px;
       --r: 13deg;
-      animation-delay: 0.1s;
+      animation-delay: 2.4s;
     }
     .card3 {
       width: 180px;
@@ -182,7 +184,7 @@
       --tx: -420px;
       --ty: 175px;
       --r: -8deg;
-      animation-delay: 0.15s;
+      animation-delay: 2.6s;
     }
     .card4 {
       width: 170px;
@@ -190,7 +192,7 @@
       --tx: 420px;
       --ty: 175px;
       --r: 14deg;
-      animation-delay: 0.2s;
+      animation-delay: 2.8s;
     }
   }
 
@@ -291,6 +293,11 @@
         rotate(var(--r));
     }
   }
+  /* ── Parallax Wrapper ── */
+  .parallax-layer {
+    transition: transform 0.15s cubic-bezier(0.2, 0, 0.2, 1);
+    will-change: transform;
+  }
 </style>
 
 </head>
@@ -338,15 +345,14 @@
     </nav>
 
     <!-- Hero Section -->
-    <header class="mt-32 pt-20 pb-32 px-6 max-w-7xl mx-auto flex flex-col items-center text-center relative reveal min-h-[80vh] justify-center">
+    <header class="mt-32 pt-20 pb-20 px-6 max-w-7xl mx-auto flex flex-col items-center text-center relative reveal min-h-[80vh] justify-center">
         
     <!-- Floating Background Images (Hidden on mobile to avoid covering text) -->
     <div class="absolute inset-0 pointer-events-none hidden md:block z-0 overflow-visible">
-    <div class="card card1"><img src="Assets/about/ho.avif" alt=""/></div>
-    <div class="card card2"><img src="Assets/about/h.avif" alt=""/></div>
-    <div class="card card3"><img src="Assets/about/neww.jpg" alt=""/></div>
-    <div class="card card4"><img src="Assets/about/io.avif" alt=""/>
-    </div>
+    <div class="absolute inset-0 parallax-layer" data-speed="0.04"><div class="card card1"><img src="Assets/about/ho.avif" alt=""/></div></div>
+    <div class="absolute inset-0 parallax-layer" data-speed="-0.03"><div class="card card2"><img src="Assets/about/h.avif" alt=""/></div></div>
+    <div class="absolute inset-0 parallax-layer" data-speed="0.05"><div class="card card3"><img src="Assets/about/neww.jpg" alt=""/></div></div>
+    <div class="absolute inset-0 parallax-layer" data-speed="-0.06"><div class="card card4"><img src="Assets/about/io.avif" alt=""/></div></div>
     </div>
 
         <!-- Arch Text -->
@@ -365,6 +371,10 @@
         <p class="text-lg md:text-xl text-gray-900 max-w-2xl font-sans relative z-10 font-medium">
             Currently shaping AI-driven products<br class="hidden md:block">@Soft Suave Technologies, Bangalore.
         </p>
+         <div class="w-full max-w-2xl mx-auto h-[350px] md:h-[500px] relative z-10 mt-4" style="-webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%); mask-image: linear-gradient(to bottom, black 60%, transparent 100%);">
+            <spline-viewer url="https://prod.spline.design/gOU9KFMb8vl0JqaC/scene.splinecode"></spline-viewer>
+         </div>
+        
     </header>
 
     <!-- Sneak Peek Carousel -->
@@ -1160,6 +1170,23 @@
             
             lastScrollY = currentScrollY;
         });
+
+        // Parallax cursor movement effect for hero cards
+        const parallaxLayers = document.querySelectorAll('.parallax-layer');
+        if (parallaxLayers.length > 0) {
+            window.addEventListener('mousemove', (e) => {
+                const x = (window.innerWidth / 2 - e.clientX);
+                const y = (window.innerHeight / 2 - e.clientY);
+
+                parallaxLayers.forEach(layer => {
+                    const speed = parseFloat(layer.getAttribute('data-speed'));
+                    const xPos = x * speed;
+                    const yPos = y * speed;
+                    // Applying transform to the wrapper avoids interfering with the card's CSS animations
+                    layer.style.transform = `translate3d(${xPos}px, ${yPos}px, 0px)`;
+                });
+            });
+        }
     </script>
     <script>
         lucide.createIcons();
